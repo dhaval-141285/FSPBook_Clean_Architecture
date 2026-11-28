@@ -1,0 +1,15 @@
+## .NET
+bin/
+obj/
+.vs/
+*.user
+*.suo
+launchSettings.json.bak
+## Angular / Node
+node_modules/
+dist/
+.angular/
+out-tsc/
+## Misc
+*.log
+.idea/

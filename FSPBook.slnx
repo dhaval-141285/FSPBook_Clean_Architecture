@@ -1,0 +1,15 @@
+<Solution>
+  <Folder Name="/FSPBook.Server/">
+    <Project Path="FSPBook.Server/FSPBook.Domain/FSPBook.Domain.csproj" />
+    <Project Path="FSPBook.Server/FSPBook.Application/FSPBook.Application.csproj" />
+    <Project Path="FSPBook.Server/FSPBook.Infrastructure/FSPBook.Infrastructure.csproj" />
+    <Project Path="FSPBook.Server/FSPBook.Controllers/FSPBook.Controllers.csproj" />
+    <Project Path="FSPBook.Server/FSPBook.Tests/FSPBook.Tests.csproj" />
+  </Folder>
+  <Folder Name="/Solution Items/">
+    <File Path="README.md" />
+    <File Path=".gitignore" />
+    <File Path="FSPBook.Server/Directory.Build.props" />
+    <File Path="FSPBook.Server/Directory.Packages.props" />
+  </Folder>
+</Solution>

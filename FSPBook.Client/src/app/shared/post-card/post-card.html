@@ -1,0 +1,13 @@
+<article class="post-card">
+  <a class="post-avatar" [routerLink]="['/profile', post().authorId]" tabindex="-1" [attr.aria-label]="'View profile of ' + post().authorName">
+    <app-avatar [name]="post().authorName" [seed]="post().authorId" />
+  </a>
+  <div class="post-body">
+    <header class="post-meta">
+      <a class="post-author" [routerLink]="['/profile', post().authorId]" [attr.title]="'View profile of ' + post().authorName">{{ post().authorName }}</a>
+      <time [attr.datetime]="post().dateTimePosted">{{ post().dateTimePosted | date: 'd MMM yyyy, HH:mm' }}</time>
+      <a class="post-profile-link" [routerLink]="['/profile', post().authorId]">View profile &rarr;</a>
+    </header>
+    <p class="post-content">{{ post().content }}</p>
+  </div>
+</article>

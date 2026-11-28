@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.InMemory" />
+    <PackageReference Include="Microsoft.Extensions.Caching.Memory" />
+    <PackageReference Include="Microsoft.Extensions.Hosting.Abstractions" />
+    <PackageReference Include="Microsoft.Extensions.Http" />
+    <PackageReference Include="Microsoft.Extensions.Options.ConfigurationExtensions" />
+
+    <!-- JWT (disabled for now) - token generation:
+    <PackageReference Include="Microsoft.IdentityModel.JsonWebTokens" />
+    -->
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="FSPBook.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\FSPBook.Domain\FSPBook.Domain.csproj" />
+  </ItemGroup>
+
+</Project>

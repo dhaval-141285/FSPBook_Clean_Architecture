@@ -1,0 +1,65 @@
+<div class="form-shell">
+  <div class="form-intro">
+    <p class="eyebrow">Share an update</p>
+    <h1>Create new <span class="text-gradient">post</span></h1>
+    <p class="hero-sub">Choose who you are posting as and write what's on your mind.</p>
+  </div>
+
+  @if (success()) {
+    <div class="toast-success" role="status">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
+      Posted! <a routerLink="/">View the feed</a>
+    </div>
+  }
+
+  @if (submitError(); as message) {
+    <div class="toast-error" role="alert">{{ message }}</div>
+  }
+
+  <form class="form-card" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    <div class="form-group">
+      <label for="profileId">Post on behalf of</label>
+      @let people = profiles();
+      <select id="profileId" class="field" formControlName="profileId">
+        <option [ngValue]="0">Select a person</option>
+        @if (people.status === 'ready') {
+          @for (person of people.data; track person.id) {
+            <option [ngValue]="person.id">{{ person.fullName }}</option>
+          }
+        }
+      </select>
+      @if (people.status === 'error') {
+        <span class="field-error">{{ people.message }}</span>
+      }
+      @if (submitted() && form.controls.profileId.invalid) {
+        <span class="field-error">Choose a person to post on behalf of</span>
+      }
+    </div>
+
+    <div class="form-group">
+      <label for="content">What's on your mind?</label>
+      <textarea id="content" class="field" rows="5" formControlName="content" placeholder="Share something with your colleagues…"></textarea>
+      <div class="field-row">
+        @if (submitted() && form.controls.content.invalid) {
+          <span class="field-error">
+            @if (form.controls.content.hasError('maxlength')) {
+              A post can be at most {{ maxLength }} characters
+            } @else {
+              Write a post
+            }
+          </span>
+        } @else {
+          <span></span>
+        }
+        <span class="char-count">{{ form.controls.content.value.length }} / {{ maxLength }}</span>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <a class="btn btn-ghost" routerLink="/">Cancel</a>
+      <button class="btn btn-brand" type="submit" [disabled]="saving()">
+        {{ saving() ? 'Posting…' : 'Post' }}
+      </button>
+    </div>
+  </form>
+</div>

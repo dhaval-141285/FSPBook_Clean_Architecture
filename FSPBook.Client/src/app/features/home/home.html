@@ -1,0 +1,78 @@
+<section class="hero">
+  <div>
+    <p class="eyebrow">Your company feed</p>
+    <h1>Latest <span class="text-gradient">posts</span></h1>
+    <p class="hero-sub">See what everyone at FSP is talking about, and keep up with the latest technology news.</p>
+  </div>
+  <a class="btn btn-brand btn-lg" routerLink="/create">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+    Create post
+  </a>
+</section>
+
+<div class="layout">
+  <section aria-label="Posts">
+    @let state = posts();
+
+    @if (state.status === 'loading') {
+      @for (item of placeholders; track item) {
+        <div class="post-card skeleton" aria-hidden="true">
+          <span class="sk-avatar"></span>
+          <div class="sk-lines"><span></span><span></span><span class="short"></span></div>
+        </div>
+      }
+    } @else if (state.status === 'error') {
+      <div class="empty-state">
+        <div class="empty-icon" aria-hidden="true">⚠️</div>
+        <h2>Could not load posts</h2>
+        <p>{{ state.message }}</p>
+      </div>
+    } @else {
+      @let result = state.data;
+
+      @if (result.totalCount === 0) {
+        <div class="empty-state">
+          <div class="empty-icon" aria-hidden="true">✍️</div>
+          <h2>No posts yet</h2>
+          <p>Be the first to share something. Use Create Post to add one.</p>
+          <a class="btn btn-brand" routerLink="/create">Create post</a>
+        </div>
+      } @else if (result.items.length === 0) {
+        <div class="empty-state">
+          <div class="empty-icon" aria-hidden="true">🔍</div>
+          <h2>Nothing on this page</h2>
+          <p>There are no posts on this page.</p>
+          <a class="btn btn-brand" routerLink="/">Back to the latest posts</a>
+        </div>
+      } @else {
+        <p class="results-count">
+          Showing <strong>{{ result.firstItemNumber }}–{{ result.lastItemNumber }}</strong> of <strong>{{ result.totalCount }}</strong>
+        </p>
+
+        @for (post of result.items; track post.id) {
+          <app-post-card [post]="post" />
+        }
+
+        <nav class="post-pager" aria-label="More posts">
+          @if (result.hasPrevious) {
+            <a class="btn btn-ghost" routerLink="/" [queryParams]="{ page: result.page - 1 }">&larr; Newer posts</a>
+          } @else {
+            <button class="btn btn-ghost" type="button" disabled>&larr; Newer posts</button>
+          }
+
+          <span class="pager-info">Page {{ result.page }} of {{ result.totalPages }}</span>
+
+          @if (result.hasNext) {
+            <a class="btn btn-ghost" routerLink="/" [queryParams]="{ page: result.page + 1 }">Older posts &rarr;</a>
+          } @else {
+            <button class="btn btn-ghost" type="button" disabled>Older posts &rarr;</button>
+          }
+        </nav>
+      }
+    }
+  </section>
+
+  <aside aria-label="Technology news">
+    <app-news-sidebar />
+  </aside>
+</div>

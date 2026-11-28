@@ -1,0 +1,59 @@
+@let current = state();
+
+@if (current.status === 'loading') {
+  <section class="profile-header skeleton-profile" aria-hidden="true">
+    <div class="profile-cover"></div>
+    <div class="profile-info"><span class="sk-avatar sk-xl"></span><div class="sk-lines"><span></span><span class="short"></span></div></div>
+  </section>
+} @else if (current.status === 'error') {
+  <div class="empty-state">
+    @if (current.notFound) {
+      <div class="empty-icon" aria-hidden="true">🕵️</div>
+      <h1>Profile not found</h1>
+      <p>That person is not in FSPBook.</p>
+    } @else {
+      <div class="empty-icon" aria-hidden="true">⚠️</div>
+      <h1>Could not load profile</h1>
+      <p>{{ current.message }}</p>
+    }
+    <a class="btn btn-brand" routerLink="/">Back to posts</a>
+  </div>
+} @else {
+  @let profile = current.data;
+
+  <section class="profile-header">
+    <div class="profile-cover" [style.--hue]="(profile.id * 47 + 200) % 360"></div>
+    <div class="profile-info">
+      <app-avatar [name]="profile.fullName" [seed]="profile.id" [large]="true" />
+      <div class="profile-text">
+        <h1>{{ profile.fullName }}</h1>
+        <p class="profile-role">{{ profile.jobTitle }}</p>
+      </div>
+      <div class="profile-stats">
+        <div>
+          <strong>{{ profile.posts.length }}</strong>
+          <span>{{ profile.posts.length === 1 ? 'Post' : 'Posts' }}</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="layout layout-single">
+    <section aria-label="Posts by {{ profile.fullName }}">
+      <h2 class="section-title">Latest posts</h2>
+
+      @if (profile.posts.length === 0) {
+        <div class="empty-state">
+          <div class="empty-icon" aria-hidden="true">💬</div>
+          <p>{{ profile.fullName }} has not posted yet.</p>
+        </div>
+      } @else {
+        @for (post of profile.posts; track post.id) {
+          <app-post-card [post]="post" />
+        }
+      }
+
+      <a class="back-link" routerLink="/">&larr; Back to all posts</a>
+    </section>
+  </div>
+}

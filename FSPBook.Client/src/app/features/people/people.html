@@ -1,0 +1,41 @@
+<section class="hero">
+  <div>
+    <p class="eyebrow">Directory</p>
+    <h1>People at <span class="text-gradient">FSP</span></h1>
+    <p class="hero-sub">Open a profile to see someone's job title and their latest posts.</p>
+  </div>
+</section>
+
+@let state = people();
+
+@if (state.status === 'loading') {
+  <div class="people-grid" aria-hidden="true">
+    @for (item of placeholders; track item) {
+      <div class="person-card skeleton"><span class="sk-avatar"></span><div class="sk-lines"><span></span><span class="short"></span></div></div>
+    }
+  </div>
+} @else if (state.status === 'error') {
+  <div class="empty-state">
+    <div class="empty-icon" aria-hidden="true">⚠️</div>
+    <h2>Could not load people</h2>
+    <p>{{ state.message }}</p>
+  </div>
+} @else if (state.data.length === 0) {
+  <div class="empty-state">
+    <div class="empty-icon" aria-hidden="true">👥</div>
+    <h2>No people yet</h2>
+  </div>
+} @else {
+  <div class="people-grid">
+    @for (person of state.data; track person.id) {
+      <a class="person-card" [routerLink]="['/profile', person.id]">
+        <app-avatar [name]="person.fullName" [seed]="person.id" />
+        <div class="person-text">
+          <strong>{{ person.fullName }}</strong>
+          <span>{{ person.jobTitle }}</span>
+        </div>
+        <span class="person-link">View profile &rarr;</span>
+      </a>
+    }
+  </div>
+}
